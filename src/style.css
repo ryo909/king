@@ -1,0 +1,12 @@
+/* Global Resets */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  /* Default background to avoid white flash */
+  background: #0a0a0a;
+}

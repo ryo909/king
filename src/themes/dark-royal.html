@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Royal Palace - 王宮</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Cinzel:wght@400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: #0a0a0a;
+            color: #e8e6e1;
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="3.5" numOctaves="4" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.03"/%3E%3C/svg%3E');
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.4;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(167, 139, 87, 0.15);
+            transition: all 0.4s ease;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #a78b57;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #e8e6e1;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+            position: relative;
+            text-transform: uppercase;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 1px;
+            background: #a78b57;
+            transition: width 0.4s ease;
+        }
+
+        .nav-links a:hover {
+            color: #a78b57;
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            background: 
+                radial-gradient(ellipse at 50% 30%, rgba(167, 139, 87, 0.08) 0%, transparent 50%),
+                linear-gradient(180deg, #0a0a0a 0%, #121212 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(0deg, rgba(167, 139, 87, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(167, 139, 87, 0.03) 1px, transparent 1px);
+            background-size: 100px 100px;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            margin-top: 80px;
+        }
+
+        .hero-subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: #a78b57;
+            letter-spacing: 6px;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 5rem;
+            font-weight: 400;
+            color: #e8e6e1;
+            margin-bottom: 2.5rem;
+            letter-spacing: 8px;
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: #b8b5ad;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 2;
+            letter-spacing: 1px;
+        }
+
+        .cta-button {
+            background: transparent;
+            color: #a78b57;
+            padding: 1.2rem 3.5rem;
+            border: 1px solid #a78b57;
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            font-weight: 400;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #a78b57;
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .cta-button:hover {
+            color: #0a0a0a;
+        }
+
+        .cta-button:hover::before {
+            left: 0;
+        }
+
+        .section-divider {
+            max-width: 1400px;
+            margin: 8rem auto;
+            padding: 0 4rem;
+            position: relative;
+        }
+
+        .section-divider::before {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(167, 139, 87, 0.3), transparent);
+        }
+
+        .features {
+            max-width: 1400px;
+            margin: 8rem auto;
+            padding: 4rem;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            transition: all 0.5s ease;
+            position: relative;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 1px;
+            background: #a78b57;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-number {
+            font-family: 'Cinzel', serif;
+            font-size: 0.75rem;
+            color: #a78b57;
+            letter-spacing: 3px;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .feature-card h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            color: #e8e6e1;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .feature-card p {
+            font-size: 1.05rem;
+            font-weight: 300;
+            line-height: 2;
+            color: #9a9791;
+            letter-spacing: 0.5px;
+        }
+
+        .gallery-section {
+            max-width: 1600px;
+            margin: 10rem auto;
+            padding: 0 4rem;
+        }
+
+        .gallery-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.5rem;
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 5rem;
+            color: #e8e6e1;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2px;
+            background: rgba(167, 139, 87, 0.1);
+        }
+
+        .gallery-item {
+            aspect-ratio: 16/10;
+            background: linear-gradient(135deg, rgba(167, 139, 87, 0.08), rgba(167, 139, 87, 0.15));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.6s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(167, 139, 87, 0.2) 100%);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-item span {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            color: #a78b57;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 2;
+        }
+
+        footer {
+            background: #0a0a0a;
+            border-top: 1px solid rgba(167, 139, 87, 0.15);
+            padding: 4rem 4rem 3rem;
+            text-align: center;
+            margin-top: 10rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        footer p {
+            font-family: 'Cinzel', serif;
+            color: #a78b57;
+            letter-spacing: 3px;
+            font-size: 0.8rem;
+            font-weight: 300;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                padding: 1.5rem 2rem;
+            }
+
+            .nav-links {
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="grain-overlay"></div>
+
+    <header>
+        <nav>
+            <div class="logo">The Royal Palace</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#heritage">Heritage</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#visit">Visit</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-subtitle">Est. 1687</div>
+            <h1>The Royal<br>Palace</h1>
+            <p class="hero-description">
+                時を超えて受け継がれる威厳と美。<br>
+                王家の歴史が息づく、荘厳なる空間へようこそ。
+            </p>
+            <button class="cta-button">Reserve Your Visit</button>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <section class="features">
+        <div class="feature-card">
+            <div class="feature-number">I</div>
+            <h3>Architecture</h3>
+            <p>17世紀バロック様式の傑作。精緻な装飾と調和の取れた空間構成が、訪れる者を別世界へと誘います。</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-number">II</div>
+            <h3>Collection</h3>
+            <p>王家に代々伝わる美術品と宝物。世界有数のコレクションが、静謐な空間の中で輝きを放ちます。</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-number">III</div>
+            <h3>Heritage</h3>
+            <p>何世紀にもわたる伝統と文化。王室儀式や宮廷文化の真髄を、現代に伝え続けています。</p>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <section class="gallery-section">
+        <h2 class="gallery-title">Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <span>Grand Hall</span>
+            </div>
+            <div class="gallery-item">
+                <span>Royal Chamber</span>
+            </div>
+            <div class="gallery-item">
+                <span>Treasury</span>
+            </div>
+            <div class="gallery-item">
+                <span>Gardens</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p>© MMXXV The Royal Palace — All Rights Reserved</p>
+        </div>
+    </footer>
+</body>
+</html>

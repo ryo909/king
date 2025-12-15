@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Reine — 女王の宮殿</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Italiana&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #faf8f5 0%, #f5f1eb 50%, #faf8f5 100%);
+            color: #4a4239;
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        .ornamental-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(199, 169, 129, 0.3) 0%, transparent 30%),
+                radial-gradient(circle at 80% 70%, rgba(199, 169, 129, 0.3) 0%, transparent 30%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .decorative-corner {
+            position: fixed;
+            width: 200px;
+            height: 200px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .corner-tl {
+            top: 0;
+            left: 0;
+            background: linear-gradient(135deg, rgba(199, 169, 129, 0.15) 0%, transparent 70%);
+        }
+
+        .corner-tr {
+            top: 0;
+            right: 0;
+            background: linear-gradient(225deg, rgba(199, 169, 129, 0.15) 0%, transparent 70%);
+        }
+
+        .corner-bl {
+            bottom: 0;
+            left: 0;
+            background: linear-gradient(45deg, rgba(199, 169, 129, 0.15) 0%, transparent 70%);
+        }
+
+        .corner-br {
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(315deg, rgba(199, 169, 129, 0.15) 0%, transparent 70%);
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(250, 248, 245, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(199, 169, 129, 0.2);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Italiana', serif;
+            font-size: 1.8rem;
+            color: #c7a981;
+            letter-spacing: 3px;
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 4rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #6b5d4f;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%) scaleX(0);
+            width: 80%;
+            height: 1px;
+            background: #c7a981;
+            transition: transform 0.4s ease;
+        }
+
+        .nav-links a:hover {
+            color: #c7a981;
+        }
+
+        .nav-links a:hover::after {
+            transform: translateX(-50%) scaleX(1);
+        }
+
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 2rem 4rem;
+            z-index: 3;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .hero-ornament {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #c7a981, transparent);
+            margin: 0 auto 3rem;
+            position: relative;
+        }
+
+        .hero-ornament::before,
+        .hero-ornament::after {
+            content: '◆';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #c7a981;
+            font-size: 0.6rem;
+        }
+
+        .hero-ornament::before {
+            left: -15px;
+        }
+
+        .hero-ornament::after {
+            right: -15px;
+        }
+
+        .hero-subtitle {
+            font-size: 0.95rem;
+            font-weight: 300;
+            color: #a89479;
+            letter-spacing: 4px;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-family: 'Italiana', serif;
+            font-size: 5.5rem;
+            font-weight: 400;
+            color: #4a4239;
+            margin-bottom: 2rem;
+            letter-spacing: 6px;
+            line-height: 1.3;
+        }
+
+        .hero-description {
+            font-size: 1.4rem;
+            font-weight: 300;
+            font-style: italic;
+            color: #6b5d4f;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+            line-height: 2.2;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-container {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cta-button {
+            background: transparent;
+            color: #c7a981;
+            padding: 1.3rem 3.5rem;
+            border: 1.5px solid #c7a981;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            font-weight: 400;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #c7a981;
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .cta-button:hover {
+            color: #faf8f5;
+            border-color: #c7a981;
+        }
+
+        .cta-button:hover::before {
+            left: 0;
+        }
+
+        .cta-button.secondary {
+            background: #c7a981;
+            color: #faf8f5;
+            border-color: #c7a981;
+        }
+
+        .cta-button.secondary::before {
+            background: #a89479;
+        }
+
+        .section-divider {
+            max-width: 600px;
+            margin: 8rem auto;
+            text-align: center;
+            position: relative;
+            z-index: 3;
+        }
+
+        .divider-ornament {
+            font-size: 1.5rem;
+            color: #c7a981;
+            letter-spacing: 1rem;
+        }
+
+        .features {
+            max-width: 1200px;
+            margin: 10rem auto;
+            padding: 0 4rem;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(199, 169, 129, 0.2);
+            transition: all 0.5s ease;
+            position: relative;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            right: -1px;
+            bottom: -1px;
+            background: linear-gradient(135deg, rgba(199, 169, 129, 0.3), rgba(199, 169, 129, 0.1));
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: -1;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(199, 169, 129, 0.4);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            color: #c7a981;
+            margin-bottom: 2rem;
+        }
+
+        .feature-card h3 {
+            font-family: 'Italiana', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            color: #4a4239;
+            letter-spacing: 2px;
+        }
+
+        .feature-card p {
+            font-size: 1.05rem;
+            font-weight: 300;
+            line-height: 2;
+            color: #6b5d4f;
+            letter-spacing: 0.5px;
+        }
+
+        .gallery-section {
+            max-width: 1400px;
+            margin: 12rem auto;
+            padding: 0 4rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .gallery-header {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+
+        .gallery-title {
+            font-family: 'Italiana', serif;
+            font-size: 3.5rem;
+            font-weight: 400;
+            color: #4a4239;
+            letter-spacing: 5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .gallery-subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            font-style: italic;
+            color: #a89479;
+            letter-spacing: 1px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 4/5;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(245, 241, 235, 0.8));
+            border: 1px solid rgba(199, 169, 129, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.6s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, rgba(199, 169, 129, 0.15) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+            border-color: rgba(199, 169, 129, 0.5);
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-item-title {
+            font-family: 'Italiana', serif;
+            font-size: 1.8rem;
+            color: #c7a981;
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-item-subtitle {
+            font-size: 1rem;
+            color: #a89479;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .testimonial-section {
+            max-width: 900px;
+            margin: 12rem auto;
+            padding: 5rem 4rem;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.5);
+            border-top: 1px solid rgba(199, 169, 129, 0.3);
+            border-bottom: 1px solid rgba(199, 169, 129, 0.3);
+            position: relative;
+            z-index: 3;
+        }
+
+        .testimonial-quote {
+            font-size: 1.6rem;
+            font-weight: 300;
+            font-style: italic;
+            color: #6b5d4f;
+            line-height: 2.2;
+            letter-spacing: 0.5px;
+            margin-bottom: 2rem;
+        }
+
+        .testimonial-author {
+            font-family: 'Italiana', serif;
+            font-size: 1.1rem;
+            color: #c7a981;
+            letter-spacing: 3px;
+        }
+
+        footer {
+            background: linear-gradient(180deg, transparent 0%, rgba(245, 241, 235, 0.5) 100%);
+            border-top: 1px solid rgba(199, 169, 129, 0.2);
+            padding: 5rem 4rem 3rem;
+            text-align: center;
+            margin-top: 10rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .footer-ornament {
+            width: 60px;
+            height: 1px;
+            background: #c7a981;
+            margin: 0 auto 2rem;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            color: #a89479;
+            letter-spacing: 2px;
+            font-weight: 300;
+        }
+
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-container {
+                flex-direction: column;
+            }
+
+            nav {
+                padding: 2rem;
+            }
+
+            .nav-links {
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="ornamental-bg"></div>
+    <div class="decorative-corner corner-tl"></div>
+    <div class="decorative-corner corner-tr"></div>
+    <div class="decorative-corner corner-bl"></div>
+    <div class="decorative-corner corner-br"></div>
+
+    <header>
+        <nav>
+            <div class="logo">La Reine</div>
+            <ul class="nav-links">
+                <li><a href="#home">Accueil</a></li>
+                <li><a href="#maison">Maison</a></li>
+                <li><a href="#galerie">Galerie</a></li>
+                <li><a href="#histoire">Histoire</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-ornament"></div>
+            <div class="hero-subtitle">Depuis 1745</div>
+            <h1>La Reine</h1>
+            <p class="hero-description">
+                優美なるロココの調べ。<br>
+                薔薇と真珠に彩られた、女王の夢見る宮殿へ。
+            </p>
+            <div class="cta-container">
+                <button class="cta-button secondary">Découvrir</button>
+                <button class="cta-button">Réserver</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider">
+        <div class="divider-ornament">◆ ◆ ◆</div>
+    </div>
+
+    <section class="features">
+        <div class="feature-card">
+            <div class="feature-icon">✦</div>
+            <h3>Élégance</h3>
+            <p>ロココ様式の精緻な装飾と、曲線美が織りなす優雅な空間。細部にまで宿る女性的な繊細さが、訪れる人々を魅了します。</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">✦</div>
+            <h3>Raffinement</h3>
+            <p>パステルカラーと金彩が調和する、洗練された美の世界。宮廷文化の粋を集めた、比類なき優美さをご堪能ください。</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">✦</div>
+            <h3>Héritage</h3>
+            <p>女王たちが愛した芸術と文化。貴族社会の華やかな歴史が、今もなお息づく特別な場所です。</p>
+        </div>
+    </section>
+
+    <section class="gallery-section">
+        <div class="gallery-header">
+            <h2 class="gallery-title">Galerie</h2>
+            <p class="gallery-subtitle">美の殿堂への誘い</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <span class="gallery-item-title">Salon de la Reine</span>
+                <span class="gallery-item-subtitle">女王の間</span>
+            </div>
+            <div class="gallery-item">
+                <span class="gallery-item-title">Jardin des Roses</span>
+                <span class="gallery-item-subtitle">薔薇の庭園</span>
+            </div>
+            <div class="gallery-item">
+                <span class="gallery-item-title">Cabinet de Porcelaine</span>
+                <span class="gallery-item-subtitle">磁器の間</span>
+            </div>
+            <div class="gallery-item">
+                <span class="gallery-item-title">Boudoir</span>
+                <span class="gallery-item-subtitle">私室</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonial-section">
+        <p class="testimonial-quote">
+            「永遠の優美さと、儚き美しさが交差する場所。<br>
+            ここは時を忘れさせる、夢のような宮殿です。」
+        </p>
+        <p class="testimonial-author">Marie-Antoinette</p>
+    </section>
+
+    <footer>
+        <div class="footer-ornament"></div>
+        <p>© MMXXV La Reine — Tous Droits Réservés</p>
+    </footer>
+</body>
+
+</html>
